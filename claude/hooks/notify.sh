@@ -1,3 +1,5 @@
 #!/bin/bash
-bel=$(printf '\007')
-jq -nc --arg seq "$bel" '{terminalSequence: $seq}'
+input=$(cat)
+msg=$(jq -r '.message // "Claude Code heeft je aandacht nodig"' <<<"$input")
+curl -s -d "$msg" https://ntfy.sh/wessel-cc-<willekeurige-string> >/dev/null
+exit 0
