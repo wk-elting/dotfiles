@@ -8,5 +8,12 @@
         "async": true
       }]
     }]
+    "Notification": [{
+  "matcher": "idle_prompt|permission_prompt|agent_needs_input|agent_completed",
+  "hooks": [{
+    "type": "command",
+    "command": "bash $HOME/dotfiles/claude/hooks/notify.sh"
+  }]
+}]
   }
 }
