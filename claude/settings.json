@@ -1,19 +1,44 @@
 {
   "hooks": {
-    "SessionStart": [{
-      "matcher": "startup",
-      "hooks": [{
-        "type": "command",
-        "command": "bash $HOME/dotfiles/claude/hooks/ensure-playwright.sh",
-        "async": true
-      }]
-    }]
-    "Notification": [{
-  "matcher": "idle_prompt|permission_prompt|agent_needs_input|agent_completed",
-  "hooks": [{
-    "type": "command",
-    "command": "bash $HOME/dotfiles/claude/hooks/notify.sh"
-  }]
-}]
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/dotfiles/claude/hooks/ensure-playwright.sh",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "idle_prompt|permission_prompt|agent_needs_input|agent_completed",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/dotfiles/claude/hooks/notify.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(npx *)",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\",\"permissionDecisionReason\":\"npx auto-allowed\"}}'"
+          },
+          {
+            "type": "command",
+            "if": "Bash(curl *)",
+            "command": "bash $HOME/dotfiles/claude/hooks/curl-whitelist.sh"
+          }
+        ]
+      }
+    ]
   }
 }
