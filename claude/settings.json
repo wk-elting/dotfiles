@@ -1,3 +1,12 @@
 {
-  "hooks": {}
+  "hooks": {
+    "SessionStart": [{
+      "matcher": "startup",
+      "hooks": [{
+        "type": "command",
+        "command": "bash $HOME/dotfiles/claude/hooks/ensure-playwright.sh",
+        "async": true
+      }]
+    }]
+  }
 }
